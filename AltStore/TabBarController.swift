@@ -43,6 +43,13 @@ final class TabBarController: UITabBarController
             self.viewControllers = [controllers[3], controllers[4]]
             self.selectedIndex = Tab.myApps.rawValue
         }
+        
+        BrandBackground.chooseForLaunch()
+        BrandTheme.apply(to: self)
+        for case let nav as UINavigationController in self.viewControllers ?? [] where nav.delegate == nil
+        {
+            nav.delegate = self
+        }
     }
     
     override func viewDidAppear(_ animated: Bool)
@@ -51,6 +58,9 @@ final class TabBarController: UITabBarController
         debugLog("[TabBarController] viewDidAppear() — TabBarController is now visible")
         
         _viewDidAppear = true
+        self.view.window?.overrideUserInterfaceStyle = .dark
+        self.applyBrandBackgrounds()
+        self.addCreditFooterIfNeeded()
         
         if let (identifier, sender) = self.initialSegue
         {
@@ -88,5 +98,157 @@ private extension TabBarController
     @objc func openErrorLog(_ notification: Notification)
     {
         self.selectedIndex = Tab.settings.rawValue
+    }
+}
+
+
+// MARK: - Branding backgrounds
+
+enum BrandBackground
+{
+    static let imageNames = (1...9).map { "BrandBackground\($0)" }
+    private(set) static var current: String = "BrandBackground1"
+    
+    static func chooseForLaunch()
+    {
+        current = imageNames.randomElement() ?? current
+    }
+    
+    static func makeView() -> UIView
+    {
+        let container = UIView()
+        container.tag = 0x4252414E
+        let imageView = UIImageView(image: UIImage(named: current))
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+        imageView.frame = container.bounds
+        imageView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        container.addSubview(imageView)
+        
+        // Soft scrim keeps text readable on top of busy artwork.
+        let scrim = UIView(frame: container.bounds)
+        scrim.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        scrim.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+        container.addSubview(scrim)
+        return container
+    }
+    
+    static func apply(to viewController: UIViewController)
+    {
+        guard viewController.isViewLoaded else { return }
+        let root = viewController.view!
+        
+        if let collectionView = root as? UICollectionView ?? (viewController as? UICollectionViewController)?.collectionView
+        {
+            if collectionView.backgroundView?.tag != 0x4252414E { collectionView.backgroundView = makeView() }
+            collectionView.backgroundColor = .clear
+        }
+        else if let tableView = root as? UITableView ?? (viewController as? UITableViewController)?.tableView
+        {
+            if tableView.backgroundView?.tag != 0x4252414E { tableView.backgroundView = makeView() }
+            tableView.backgroundColor = .clear
+        }
+        else if !root.subviews.contains(where: { $0.tag == 0x4252414E })
+        {
+            let background = makeView()
+            background.frame = root.bounds
+            background.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            root.insertSubview(background, at: 0)
+        }
+    }
+}
+
+extension TabBarController: UINavigationControllerDelegate
+{
+    func addCreditFooterIfNeeded()
+    {
+        guard !self.view.subviews.contains(where: { $0.tag == 0x444C5343 }) else { return }
+        let footer = DlsCredits.makeFooter()
+        footer.tag = 0x444C5343
+        self.view.addSubview(footer)
+        NSLayoutConstraint.activate([
+            footer.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 16),
+            footer.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -16),
+            footer.bottomAnchor.constraint(equalTo: self.tabBar.topAnchor, constant: -4)
+        ])
+    }
+    
+
+    func applyBrandBackgrounds()
+    {
+        for case let nav as UINavigationController in self.viewControllers ?? []
+        {
+            nav.viewControllers.forEach { BrandBackground.apply(to: $0) }
+        }
+    }
+    
+    func navigationController(_ navigationController: UINavigationController, willShow viewController: UIViewController, animated: Bool)
+    {
+        BrandBackground.apply(to: viewController)
+    }
+}
+
+
+// MARK: - Dls-loader credits
+
+enum DlsCredits
+{
+    static let creator = "banglar@pirate"
+    static let githubDisplay = "github.com/Dls-geek/Dls-loader"
+    static let githubURL = URL(string: "https://github.com/Dls-geek/Dls-loader")!
+    
+    static func labels(in view: UIView) -> [UILabel]
+    {
+        view.subviews.flatMap { ($0 as? UILabel).map { [$0] } ?? labels(in: $0) }
+    }
+    
+    static func makeFooter() -> UILabel
+    {
+        let label = UILabel()
+        label.text = "Made by \(creator) • \(githubDisplay)"
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = UIColor.white.withAlphaComponent(0.85)
+        label.shadowColor = UIColor.black.withAlphaComponent(0.6)
+        label.shadowOffset = CGSize(width: 0, height: 1)
+        label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.6
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
+    }
+}
+
+
+// MARK: - Theme matching the background artwork
+
+enum BrandTheme
+{
+    static func apply(to tabBarController: UITabBarController)
+    {
+        // Artwork is busy and mostly dark, so the whole UI runs in dark mode with glass bars.
+        tabBarController.overrideUserInterfaceStyle = .dark
+        
+        let tabAppearance = UITabBarAppearance()
+        tabAppearance.configureWithTransparentBackground()
+        tabAppearance.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+        tabAppearance.backgroundColor = UIColor.black.withAlphaComponent(0.2)
+        tabBarController.tabBar.standardAppearance = tabAppearance
+        tabBarController.tabBar.scrollEdgeAppearance = tabAppearance
+        tabBarController.tabBar.unselectedItemTintColor = UIColor.white.withAlphaComponent(0.6)
+        
+        for case let nav as UINavigationController in tabBarController.viewControllers ?? []
+        {
+            let navAppearance = UINavigationBarAppearance()
+            navAppearance.configureWithTransparentBackground()
+            navAppearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+            navAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+            let scrolled = UINavigationBarAppearance()
+            scrolled.configureWithTransparentBackground()
+            scrolled.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+            scrolled.titleTextAttributes = [.foregroundColor: UIColor.white]
+            nav.navigationBar.standardAppearance = scrolled
+            nav.navigationBar.compactAppearance = scrolled
+            nav.navigationBar.scrollEdgeAppearance = navAppearance
+        }
     }
 }

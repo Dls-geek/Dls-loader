@@ -168,7 +168,13 @@ extension AppBannerView
         self.titleLabel.text = app.name // Don't use values.name since that already includes "beta".
         self.betaBadgeView.isHidden = !values.isBeta
 
-        if let developerName = values.developerName
+        let isDlsLoader = app.bundleIdentifier == StoreApp.altstoreAppID
+        if isDlsLoader
+        {
+            self.subtitleLabel.text = DlsCredits.creator
+            self.accessibilityLabel = String(format: NSLocalizedString("%@ by %@", comment: ""), values.name, DlsCredits.creator)
+        }
+        else if let developerName = values.developerName
         {
             self.subtitleLabel.text = developerName
             self.accessibilityLabel = String(format: NSLocalizedString("%@ by %@", comment: ""), values.name, developerName)
@@ -180,7 +186,7 @@ extension AppBannerView
         }
         self.buttonLabel.isHidden = true
         
-        if let source = app.storeApp?.source, showSourceIcon
+        if let source = app.storeApp?.source, showSourceIcon, !isDlsLoader
         {
             self.sourceIconImageView.isHidden = false
             self.sourceIconImageView.backgroundColor = source.effectiveTintColor?.adjustedForDisplay ?? .altPrimary
@@ -386,8 +392,16 @@ private extension AppBannerView
             
             self.button.style = .pill
             
-            self.backgroundEffectView.contentView.backgroundColor = UIColor(resource: .blurTint)
-            self.backgroundEffectView.backgroundColor = tintColor
+            // Frosted-glass card so the branded background art shows through.
+            #if !os(tvOS)
+            self.backgroundEffectView.effect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+            #endif
+            self.backgroundEffectView.contentView.backgroundColor = (tintColor ?? .altPrimary).withAlphaComponent(0.22)
+            self.backgroundEffectView.backgroundColor = UIColor.black.withAlphaComponent(0.25)
+            self.layer.borderWidth = 1
+            self.layer.borderColor = UIColor.white.withAlphaComponent(0.18).cgColor
+            self.titleLabel.textColor = .white
+            self.subtitleLabel.textColor = UIColor.white.withAlphaComponent(0.75)
             
         case .source:
             self.directionalLayoutMargins.trailing = 20

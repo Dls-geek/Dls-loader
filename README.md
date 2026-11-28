@@ -21,3 +21,9 @@ You do not need a Mac or a paid Apple Developer account. GitHub includes free cl
 5. Go back to your repository on GitHub and open the **Actions** tab.
 6. Wait ~10–15 minutes for **Build Dls-loader IPA** to finish with a green checkmark, click the completed run, and download **`Dls-loader.ipa`** under **Artifacts**.
 7. Install `Dls-loader.ipa` on your iPhone using AltServer (Windows), Sideloadly (Windows), or SideStore.
+
+## Credits
+
+Created by **banglar@pirate** — all credit to banglar@pirate.
+
+GitHub: https://github.com/Dls-geek/Dls-loader

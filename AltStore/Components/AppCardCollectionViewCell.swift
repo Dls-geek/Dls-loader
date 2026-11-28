@@ -373,7 +373,7 @@ extension AppCardCollectionViewCell
         self.bannerView.subtitleLabel.numberOfLines = 1
         self.bannerView.subtitleLabel.lineBreakMode = .byTruncatingTail
         self.bannerView.subtitleLabel.minimumScaleFactor = 0.8
-        self.bannerView.subtitleLabel.text = storeApp.developerName
+        self.bannerView.subtitleLabel.text = storeApp.bundleIdentifier == StoreApp.altstoreAppID ? DlsCredits.creator : storeApp.developerName
         
         if let subtitle = storeApp.subtitle, !subtitle.isEmpty
         {

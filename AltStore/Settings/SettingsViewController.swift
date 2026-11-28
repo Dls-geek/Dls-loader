@@ -341,6 +341,14 @@ private extension SettingsViewController
         
         fullString.append(appVersionAttr)
         fullString.append(iosVersionAttr)
+        fullString.append(NSAttributedString(
+            string: "\nMade by \(DlsCredits.creator)\n\(DlsCredits.githubDisplay)",
+            attributes: [
+                .font: UIFont.boldSystemFont(ofSize: 12),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.8),
+                .paragraphStyle: paragraphStyle
+            ]
+        ))
         return fullString
     }
     
@@ -487,7 +495,7 @@ private extension SettingsViewController
             }
             
         case .credits:
-            settingsHeaderFooterView.primaryLabel.text = NSLocalizedString("CREDITS", comment: "")
+            settingsHeaderFooterView.primaryLabel.text = "CREDITS — MADE BY \(DlsCredits.creator.uppercased())"
             
         case .advancedSettings:
             settingsHeaderFooterView.primaryLabel.text = NSLocalizedString("ADVANCED SETTINGS", comment: "")
@@ -850,6 +858,21 @@ extension SettingsViewController
         }
         let cell = super.tableView(tableView, cellForRowAt: effectiveIndexPath)
         
+        if Section.allCases[indexPath.section] == .credits, let row = CreditsRow(rawValue: indexPath.row), row != .softwareLicenses
+        {
+            let labels = DlsCredits.labels(in: cell.contentView).sorted { $0.frame.minX < $1.frame.minX }
+            let title: String
+            let detail: String
+            switch row
+            {
+            case .developer: title = "Creator"; detail = DlsCredits.creator
+            case .operations: title = "GitHub"; detail = DlsCredits.githubDisplay
+            default: title = "All Credits"; detail = DlsCredits.creator
+            }
+            labels.first?.text = title
+            if labels.count > 1 { labels[1].text = detail }
+        }
+        
 
         if AppRefreshRow.AllCases().count == 1
         {
@@ -1009,7 +1032,11 @@ extension SettingsViewController
             }
             
         case .credits:
-            break
+            if CreditsRow(rawValue: indexPath.row) != .softwareLicenses
+            {
+                UIApplication.shared.open(DlsCredits.githubURL)
+                tableView.deselectRow(at: indexPath, animated: true)
+            }
             
         case .advancedSettings:
             let row = AdvancedSettingsRow.allCases[indexPath.row]
