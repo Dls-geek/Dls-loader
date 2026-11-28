@@ -1,0 +1,66 @@
+name: Build Dls-loader IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - '**.md'
+
+concurrency:
+  group: build-dls-loader-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Dls-loader IPA
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Fetch iOS build dependencies
+        run: |
+          if [ ! -f Dependencies/minimuxer/Package.swift ]; then
+            rm -rf Dependencies/minimuxer
+            mkdir -p Dependencies/minimuxer
+            curl -fsSL "https://github.com/SideStore/minimuxer/archive/98c3c79982f813878e922ab42f9545314a700f0c.tar.gz" | tar -xz --strip-components=1 -C Dependencies/minimuxer
+          fi
+          if [ ! -f Dependencies/SideSign/Package.swift ]; then
+            rm -rf Dependencies/SideSign
+            mkdir -p Dependencies/SideSign
+            curl -fsSL "https://github.com/SideStore/SideSign/archive/a731c0d5a9a6617c7b385ae493e07ffb7f81cd5d.tar.gz" | tar -xz --strip-components=1 -C Dependencies/SideSign
+          fi
+
+      - name: Install build tools
+        run: brew install ldid xcbeautify
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1.6.0
+        with:
+          xcode-version: "latest-stable"
+
+      - name: Build and package Dls-loader IPA
+        run: |
+          mkdir -p build/logs
+          set -o pipefail
+          NSUnbufferedIO=YES make -B build 2>&1 | tee -a build/logs/build.log | xcbeautify --renderer github-actions
+          make fakesign 2>&1 | tee -a build/logs/build.log
+          make ipa 2>&1 | tee -a build/logs/build.log
+          mv SideStore.ipa Dls-loader.ipa
+
+      - name: Upload Dls-loader.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dls-loader-ipa
+          path: Dls-loader.ipa
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/logs/build.log
