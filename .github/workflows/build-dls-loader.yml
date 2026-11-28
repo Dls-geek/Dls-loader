@@ -48,6 +48,7 @@ jobs:
           mkdir -p build/logs
           set -o pipefail
           NSUnbufferedIO=YES make -B build 2>&1 | tee -a build/logs/build.log | xcbeautify --renderer github-actions
+          cp -f build/SideBackup.ipa SideStore.xcarchive/Products/Applications/SideStore.app/SideBackup.ipa
           make fakesign 2>&1 | tee -a build/logs/build.log
           make ipa 2>&1 | tee -a build/logs/build.log
           mv SideStore.ipa Dls-loader.ipa
