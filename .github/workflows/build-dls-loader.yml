@@ -11,6 +11,9 @@ concurrency:
   group: build-dls-loader-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build Dls-loader IPA
@@ -58,6 +61,27 @@ jobs:
         with:
           name: Dls-loader-ipa
           path: Dls-loader.ipa
+
+      - name: Set release version
+        id: version
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "tag=v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Dls-loader ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            Automatic build of commit ${{ steps.version.outputs.short_sha }}.
+
+            Download **Dls-loader.ipa** below.
+          files: Dls-loader.ipa
 
       - name: Upload build logs on failure
         if: failure()
