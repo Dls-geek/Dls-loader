@@ -324,8 +324,8 @@ private extension SettingsViewController
         let appVersionAttr = NSAttributedString(
             string: appVersion,
             attributes: [
-                .font: UIFont.systemFont(ofSize: 14),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+                .font: UIFont.preferredFont(forTextStyle: .subheadline),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.8),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -333,8 +333,8 @@ private extension SettingsViewController
         let iosVersionAttr = NSAttributedString(
             string: "\n" + iosVersion,
             attributes: [
-                .font: UIFont.systemFont(ofSize: 12),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.5),
+                .font: UIFont.preferredFont(forTextStyle: .footnote),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.65),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -344,7 +344,7 @@ private extension SettingsViewController
         fullString.append(NSAttributedString(
             string: "\nMade by \(DlsCredits.creator)\n\(DlsCredits.githubDisplay)",
             attributes: [
-                .font: UIFont.boldSystemFont(ofSize: 12),
+                .font: UIFont.preferredFont(forTextStyle: .footnote),
                 .foregroundColor: UIColor.white.withAlphaComponent(0.8),
                 .paragraphStyle: paragraphStyle
             ]

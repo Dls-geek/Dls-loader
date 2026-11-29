@@ -60,7 +60,6 @@ final class TabBarController: UITabBarController
         _viewDidAppear = true
         self.view.window?.overrideUserInterfaceStyle = .dark
         self.applyBrandBackgrounds()
-        self.addCreditFooterIfNeeded()
         
         if let (identifier, sender) = self.initialSegue
         {
@@ -128,7 +127,7 @@ enum BrandBackground
         // Soft scrim keeps text readable on top of busy artwork.
         let scrim = UIView(frame: container.bounds)
         scrim.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        scrim.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+        scrim.backgroundColor = UIColor(red: 8/255, green: 9/255, blue: 13/255, alpha: 0.82)
         container.addSubview(scrim)
         return container
     }
@@ -205,9 +204,12 @@ enum DlsCredits
     static func makeFooter() -> UILabel
     {
         let label = UILabel()
-        label.text = "Made by \(creator) • \(githubDisplay)"
-        label.font = .systemFont(ofSize: 11, weight: .semibold)
-        label.textColor = UIColor.white.withAlphaComponent(0.85)
+        label.text = "Made by \(creator)\n\(githubDisplay)"
+        label.numberOfLines = 2
+        label.isUserInteractionEnabled = true
+        label.addGestureRecognizer(UITapGestureRecognizer(target: FooterTapHandler.shared, action: #selector(FooterTapHandler.openGitHub)))
+        label.font = .systemFont(ofSize: 10, weight: .medium)
+        label.textColor = UIColor.white.withAlphaComponent(0.6)
         label.shadowColor = UIColor.black.withAlphaComponent(0.6)
         label.shadowOffset = CGSize(width: 0, height: 1)
         label.textAlignment = .center
@@ -219,12 +221,36 @@ enum DlsCredits
 }
 
 
+final class FooterTapHandler: NSObject
+{
+    static let shared = FooterTapHandler()
+    @objc func openGitHub() { UIApplication.shared.open(DlsCredits.githubURL) }
+}
+
+
 // MARK: - Theme matching the background artwork
 
 enum BrandTheme
 {
+    // Palette from the Dls-loader design.
+    static let accentColor = UIColor(red: 20/255, green: 126/255, blue: 251/255, alpha: 1)      // #147EFB
+    static let selectedTabColor = UIColor(red: 66/255, green: 165/255, blue: 255/255, alpha: 1) // #42A5FF
+    static let cardColor = UIColor(red: 21/255, green: 24/255, blue: 32/255, alpha: 0.74)       // #151820
+    static let cardBorderColor = UIColor.white.withAlphaComponent(0.15)
+    static let secondaryTextColor = UIColor(red: 193/255, green: 194/255, blue: 203/255, alpha: 1) // #C1C2CB
+    
     static func apply(to tabBarController: UITabBarController)
     {
+        tabBarController.view.tintColor = accentColor
+        tabBarController.tabBar.tintColor = selectedTabColor
+        
+        // Settings and other lists: glass rows on top of the artwork.
+        let cell = UITableViewCell.appearance()
+        cell.backgroundColor = cardColor.withAlphaComponent(0.88)
+        UITableView.appearance().separatorColor = UIColor.white.withAlphaComponent(0.09)
+        UISwitch.appearance().onTintColor = UIColor(red: 22/255, green: 133/255, blue: 248/255, alpha: 1) // #1685F8
+        UILabel.appearance(whenContainedInInstancesOf: [UITableViewHeaderFooterView.self]).textColor = UIColor.white.withAlphaComponent(0.65)
+
         // Artwork is busy and mostly dark, so the whole UI runs in dark mode with glass bars.
         tabBarController.overrideUserInterfaceStyle = .dark
         
@@ -241,7 +267,11 @@ enum BrandTheme
             let navAppearance = UINavigationBarAppearance()
             navAppearance.configureWithTransparentBackground()
             navAppearance.titleTextAttributes = [.foregroundColor: UIColor.white]
-            navAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+            navAppearance.largeTitleTextAttributes = [
+                .foregroundColor: UIColor.white,
+                .font: UIFont.systemFont(ofSize: 34, weight: .heavy),
+                .kern: -1
+            ]
             let scrolled = UINavigationBarAppearance()
             scrolled.configureWithTransparentBackground()
             scrolled.backgroundEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)

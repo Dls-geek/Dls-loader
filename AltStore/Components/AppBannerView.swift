@@ -375,7 +375,8 @@ private extension AppBannerView
     func update()
     {
         self.clipsToBounds = true
-        self.layer.cornerRadius = 22
+        self.layer.cornerRadius = 17
+        self.layer.cornerCurve = .continuous
         
         let tintColor = self.originalTintColor ?? self.tintColor
         self.subtitleLabel.textColor = tintColor
@@ -396,12 +397,14 @@ private extension AppBannerView
             #if !os(tvOS)
             self.backgroundEffectView.effect = UIBlurEffect(style: .systemUltraThinMaterialDark)
             #endif
-            self.backgroundEffectView.contentView.backgroundColor = (tintColor ?? .altPrimary).withAlphaComponent(0.22)
-            self.backgroundEffectView.backgroundColor = UIColor.black.withAlphaComponent(0.25)
+            // Neutral glass card (matches the Dls-loader design): dark tint, hairline border.
+            self.backgroundEffectView.contentView.backgroundColor = UIColor(red: 21/255, green: 24/255, blue: 32/255, alpha: 0.74)
+            self.backgroundEffectView.backgroundColor = nil
             self.layer.borderWidth = 1
-            self.layer.borderColor = UIColor.white.withAlphaComponent(0.18).cgColor
+            self.layer.borderColor = UIColor.white.withAlphaComponent(0.15).cgColor
             self.titleLabel.textColor = .white
-            self.subtitleLabel.textColor = UIColor.white.withAlphaComponent(0.75)
+            self.titleLabel.font = .systemFont(ofSize: self.titleLabel.font.pointSize, weight: .bold)
+            self.subtitleLabel.textColor = UIColor(red: 193/255, green: 194/255, blue: 203/255, alpha: 1)
             
         case .source:
             self.directionalLayoutMargins.trailing = 20
