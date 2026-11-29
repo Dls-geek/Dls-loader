@@ -344,7 +344,7 @@ private extension SettingsViewController
         fullString.append(NSAttributedString(
             string: "\nMade by \(DlsCredits.creator)\n\(DlsCredits.githubDisplay)",
             attributes: [
-                .font: UIFont.preferredFont(forTextStyle: .footnote),
+                .font: UIFontMetrics(forTextStyle: .footnote).scaledFont(for: .boldSystemFont(ofSize: 13)),
                 .foregroundColor: UIColor.white.withAlphaComponent(0.8),
                 .paragraphStyle: paragraphStyle
             ]

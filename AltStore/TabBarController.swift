@@ -60,6 +60,7 @@ final class TabBarController: UITabBarController
         _viewDidAppear = true
         self.view.window?.overrideUserInterfaceStyle = .dark
         self.applyBrandBackgrounds()
+        self.addCreditFooterIfNeeded()
         
         if let (identifier, sender) = self.initialSegue
         {
@@ -127,7 +128,7 @@ enum BrandBackground
         // Soft scrim keeps text readable on top of busy artwork.
         let scrim = UIView(frame: container.bounds)
         scrim.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        scrim.backgroundColor = UIColor(red: 8/255, green: 9/255, blue: 13/255, alpha: 0.82)
+        scrim.backgroundColor = UIColor(red: 8/255, green: 9/255, blue: 13/255, alpha: 0.6)
         container.addSubview(scrim)
         return container
     }
@@ -193,8 +194,8 @@ extension TabBarController: UINavigationControllerDelegate
 enum DlsCredits
 {
     static let creator = "banglar@pirate"
-    static let githubDisplay = "github.com/Dls-geek/Dls-loader"
-    static let githubURL = URL(string: "https://github.com/Dls-geek/Dls-loader")!
+    static let githubDisplay = "github.com/dls-anon8/Dls-loader"
+    static let githubURL = URL(string: "https://github.com/dls-anon8/Dls-loader")!
     
     static func labels(in view: UIView) -> [UILabel]
     {
@@ -208,7 +209,8 @@ enum DlsCredits
         label.numberOfLines = 2
         label.isUserInteractionEnabled = true
         label.addGestureRecognizer(UITapGestureRecognizer(target: FooterTapHandler.shared, action: #selector(FooterTapHandler.openGitHub)))
-        label.font = .systemFont(ofSize: 10, weight: .medium)
+        label.font = UIFontMetrics(forTextStyle: .caption2).scaledFont(for: .systemFont(ofSize: 11, weight: .semibold))
+        label.adjustsFontForContentSizeCategory = true
         label.textColor = UIColor.white.withAlphaComponent(0.6)
         label.shadowColor = UIColor.black.withAlphaComponent(0.6)
         label.shadowOffset = CGSize(width: 0, height: 1)
@@ -245,9 +247,9 @@ enum BrandTheme
         tabBarController.tabBar.tintColor = selectedTabColor
         
         // Settings and other lists: glass rows on top of the artwork.
-        let cell = UITableViewCell.appearance()
+        let cell = UITableViewCell.appearance(whenContainedInInstancesOf: [SettingsViewController.self])
         cell.backgroundColor = cardColor.withAlphaComponent(0.88)
-        UITableView.appearance().separatorColor = UIColor.white.withAlphaComponent(0.09)
+        UITableView.appearance(whenContainedInInstancesOf: [SettingsViewController.self]).separatorColor = UIColor.white.withAlphaComponent(0.09)
         UISwitch.appearance().onTintColor = UIColor(red: 22/255, green: 133/255, blue: 248/255, alpha: 1) // #1685F8
         UILabel.appearance(whenContainedInInstancesOf: [UITableViewHeaderFooterView.self]).textColor = UIColor.white.withAlphaComponent(0.65)
 
