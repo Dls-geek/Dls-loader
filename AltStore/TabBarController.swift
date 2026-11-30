@@ -205,7 +205,7 @@ enum DlsCredits
     static func makeFooter() -> UILabel
     {
         let label = UILabel()
-        label.text = "Made by \(creator)\n\(githubDisplay)"
+        label.text = "Made by \(creator) - \(githubDisplay)"
         label.numberOfLines = 2
         label.isUserInteractionEnabled = true
         label.addGestureRecognizer(UITapGestureRecognizer(target: FooterTapHandler.shared, action: #selector(FooterTapHandler.openGitHub)))

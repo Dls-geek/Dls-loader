@@ -55,7 +55,7 @@ Severity: **S1** build-breaking or data-corrupting · **S2** user-visible breaka
 | # | Gap | Status |
 | --- | --- | --- |
 | 22 | Visible copy still said "Dls-loader" with inconsistent capitalisation across 54 UI files. | **Fixed** — normalised to "DLS Loader" |
-| 23 | Credit read `banglar@pirate`; the credits card, footer and About section pointed at the previous author. | **Fixed** — credit and links now come from `Shared/Brand.swift` (`DLS`, `github.com/dls-anon8/Dls-loader`) |
+| 23 | DLS was shown as the creator label, so the actual creator credit was missing; repository links did not use the requested display destination. | **Fixed** — `Shared/Brand.swift` credits `banglar@pirate` as DLS's creator and displays `github.com/Dls-geek/Dls-loader`; the SideStore engine remains separately credited. |
 | 24 | Residual SideStore branding in user-visible places: "SideStore VPN" copy, `SideStore.conf` export, Info.plist URL names. | **Fixed** — "DLS VPN", `DLS.conf`, DLS URL names |
 | 25 | Brand values were scattered across screens with no single source of truth. | **Fixed** — `Shared/Brand.swift`; change the file to re-skin |
 | 26 | No statement of the upstream licence in the product surface. | **Fixed** — README and Settings credit the SideStore engine (AGPL-3.0) |

@@ -19,14 +19,14 @@ public enum Brand {
     /// One-line positioning statement.
     public static let tagline = "Sideload anything. Stay in control."
 
-    /// Name shown on the credits card and in the footer.
-    public static let creator = "DLS"
+    /// Creator credited by DLS: banglar@pirate.
+    public static let creator = "banglar@pirate"
 
     /// Repository shown in Settings and linked from the credits card.
-    public static let githubDisplay = "github.com/dls-anon8/Dls-loader"
-    public static let githubURL = URL(string: "https://github.com/dls-anon8/Dls-loader")!
-    public static let issuesURL = URL(string: "https://github.com/dls-anon8/Dls-loader/issues")!
-    public static let websiteURL = URL(string: "https://github.com/dls-anon8/Dls-loader")!
+    public static let githubDisplay = "github.com/Dls-geek/Dls-loader"
+    public static let githubURL = URL(string: "https://github.com/Dls-geek/Dls-loader")!
+    public static let issuesURL = URL(string: "https://github.com/Dls-geek/Dls-loader/issues")!
+    public static let websiteURL = URL(string: "https://github.com/Dls-geek/Dls-loader")!
 
     /// Legal / attribution. The engine is SideStore, licensed under AGPL-3.0.
     public static let copyright = "© 2026 DLS"

@@ -32,7 +32,8 @@ public enum AppConstants {
         public static let fetchTimeout: TimeInterval  = 3.0
         public static let defaultSourcesURL           = URL(string: "https://apps.sidestore.io")!
         public static let sideStoreCommunitySourceURL = URL(string: "https://community-apps.sidestore.io/sidecommunity.json")!
-        public static let sideStoreFallbackIconURL    = URL(string: "https://sidestore.io/assets/icon.png")!
+        // Shown when a source omits an icon, so it has to be a DLS asset.
+        public static let sideStoreFallbackIconURL    = URL(string: "https://raw.githubusercontent.com/dls-anon8/Dls-loader/main/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/180.png")!
         public static let sideStoreWebsite            = Brand.websiteURL
     }
     

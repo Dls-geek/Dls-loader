@@ -17,8 +17,8 @@ rationale for what was deliberately left alone follows it.
 | VPN profile | `SideStore.conf` | `DLS.conf` | repo root, `project.pbxproj`, export UI |
 | VPN label | SideStore VPN | DLS VPN | `UserCustomizationsView.swift` |
 | Backup UTI description | SideStore Backup App | DLS Backup App | `SideBackup/Info.plist` |
-| Credit | banglar@pirate | DLS | `Brand.creator`, credits card, Settings footer |
-| Repository links | SideStore/SideStore | dls-anon8/Dls-loader | `Brand.swift`, issue templates, About |
+| Credit | DLS shown as creator | banglar@pirate (creator of DLS) | `Brand.creator`, credits card, Settings footer |
+| Repository link shown in app | dls-anon8/Dls-loader | Dls-geek/Dls-loader | `Brand.swift`, footer, issue and About links |
 | Version | 0.7.0 (build 7000) | 1.0.0 (build 10000) | `Build.xcconfig` |
 | Icon | generic SideStore mark | DLS artwork already in `Assets.xcassets` | `AltStore/Resources` |
 

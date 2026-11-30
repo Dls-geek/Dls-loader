@@ -87,4 +87,5 @@ DLS Loader is built on the SideStore engine, which is built on AltStore by
 Riley Testut. Both are licensed under the **AGPL-3.0**; see `LICENSE`. If you
 distribute a modified build, you must publish the corresponding source.
 
-DLS branding, interface copy and documentation: DLS.
+DLS branding, interface copy and documentation: banglar@pirate.
+The displayed project link is github.com/Dls-geek/Dls-loader.

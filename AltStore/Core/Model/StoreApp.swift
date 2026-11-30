@@ -301,10 +301,9 @@ public class StoreApp: BaseEntity, Decodable
             do {
                 self.iconURL = try container.decode(URL.self, forKey: .iconURL)
             } catch {
-                if let rawURLString = try? container.decode(String.self, forKey: .iconURL),
-                   let placeholderURL = URL(string: "about:blank") {
-                    self.iconURL = placeholderURL
-                    debugLog("[StoreApp]: Warning: Failed to decode iconURL '\(rawURLString)' for app \(self.bundleIdentifier). Using placeholder.")
+                if let rawURLString = try? container.decode(String.self, forKey: .iconURL) {
+                    self.iconURL = AppConstants.Sources.sideStoreFallbackIconURL
+                    debugLog("[StoreApp]: Warning: Failed to decode iconURL '\(rawURLString)' for app \(self.bundleIdentifier). Using the DLS fallback icon.")
                 } else {
                     throw error
                 }
