@@ -13,7 +13,7 @@ ORG_IDENTIFIER = com.dls
 // Default is free for CI builds, override it using CodeSigning.xcconfig if required
 CODE_SIGN_ENTITLEMENTS = ./AltStore/AltStoreFree.entitlements
 
-// Codesigning settings defined optionally, see `CodeSigning.xcconfig.example`
+// Optional code-signing overrides; see `CodeSigning.xcconfig.sample`.
 #include? "CodeSigning.xcconfig"
 
 PRODUCT_NAME = SideStore

@@ -37,9 +37,9 @@ Severity: **S1** build-breaking or data-corrupting · **S2** user-visible breaka
 | 12 | S2 | Bundle identifier `com.SideStore.SideStore` and URL scheme `sidestore` collided with upstream SideStore: the two apps cannot coexist, and the default source's first entry (SideStore itself) would replace the running app. | `Build.xcconfig`, `AltStore/Info.plist` | **Fixed** — `com.dls.loader`, `dlsloader` scheme; legacy `sidestore` kept registered for existing links |
 | 13 | S3 | `UIRequiredDeviceCapabilities` declared `armv7` on an arm64-only, iOS 15+ app. | `AltStore/Info.plist` | **Fixed** — `arm64` |
 | 14 | S3 | No privacy manifest despite using required-reason APIs (UserDefaults, file timestamps, disk space). | absent `PrivacyInfo.xcprivacy` | **Fixed** — `AltStore/Resources/PrivacyInfo.xcprivacy` |
-| 15 | S3 | `trustedapps.json` is referenced by the project but neither bundled nor read by any code, so the allowlist it describes has no effect. | `project.pbxproj:66`, no Swift references | **Open** — needs a product decision (bundle and enforce, or delete) |
-| 16 | S3 | No localisation resources; all copy is inline English. | no `*.lproj` | **Open** — recommended follow-up |
-| 17 | S3 | App Transport Security is disabled app-wide (`NSAllowsArbitraryLoads`), broader than the local-network use case requires. | `AltStore/Info.plist` | **Open** — scope to the specific hosts when convenient |
+| 15 | S3 | `trustedapps.json` was referenced by the project but neither bundled nor read by any code, so its allowlist had no effect. | `project.pbxproj`, no Swift references | **Fixed** — removed the inert allowlist; DLS remains able to sideload apps without an unenforced trust policy |
+| 16 | S3 | No localization resources; broad UI copy is English-only. | no `*.lproj` | **Open (locale decision)** — staged extraction and translation require the target languages and review owners; avoid mass-changing hundreds of UI strings without that scope |
+| 17 | S2 | App Transport Security was disabled app-wide (`NSAllowsArbitraryLoads`). | `AltStore/Info.plist` | **Hardened** — public cleartext loads denied; local networking and exact Apple certificate/OCSP HTTP hosts allowed. User-configured public HTTP sources, downloads, and servers must use HTTPS; validate local-network behavior on supported iOS versions |
 
 ## 3. Repository hygiene
 
@@ -47,8 +47,8 @@ Severity: **S1** build-breaking or data-corrupting · **S2** user-visible breaka
 | --- | --- | --- | --- | --- |
 | 18 | S2 | `.gitignore` ignored `*.md`, `*.sh`, `*.txt`, `*.pdf` and `*.zip`, so documentation and build scripts could not be committed. | `.gitignore` | **Fixed** — explicit negations for `README.md`, `docs/**`, `scripts/*.sh` |
 | 19 | S3 | The README described unpacking `Dls-loader-source_v2.zip`, a file that is not in the repository, so the documented steps could not be followed. | `README.md` | **Fixed** — rewritten around the actual pipeline |
-| 20 | S3 | `CodeSigning.xcconfig` is referenced by the project but only `.sample` exists. Harmless (`#include?`) but shows as a missing file in Xcode. | `project.pbxproj`, `.gitignore` | **Open** — intentional; create the file locally from the sample |
-| 21 | S3 | The bundled WireGuard profile contains a fixed private key shared by every build. Impact is limited (loopback peer, `127.0.0.1:51820`), but it is a committed key. | `DLS.conf` (was `SideStore.conf`) | **Mitigated** — documented as a loopback-only development key; rotate with the embedded EMProxy peer if you fork |
+| 20 | S3 | `CodeSigning.xcconfig` is local/ignored but had a dangling Xcode project reference. | `project.pbxproj`, `.gitignore` | **Fixed** — removed the missing project reference while preserving the optional include and tracked sample for local signing |
+| 21 | S3 | The bundled WireGuard profile contains a fixed private key shared by every build; the EMProxy bind host is configurable. | `DLS.conf`, `ConnectionConfigView.swift`, `EMProxyWrapper.swift` | **Open (protocol change)** — clarified that the key is public/shared, not a secret. Per-install rotation needs matching peer provisioning in Minimuxer and backward-compatibility planning |
 
 ## 4. Branding and identity (this change set)
 

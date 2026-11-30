@@ -63,6 +63,13 @@ make fakesign BUNDLE_ID_SUFFIX=.beta DEVELOPMENT_TEAM=ABCDE12345
 
 Brand strings live in one place: `Shared/Brand.swift`.
 
+## Network transport security
+
+App Transport Security rejects arbitrary public HTTP connections. Local-network
+HTTP remains enabled for device discovery and SideJIT, and narrowly scoped
+exceptions cover Apple's certificate and OCSP endpoints. User-added public
+sources, IPA downloads, and custom Anisette servers should use HTTPS.
+
 ## Install
 
 Sideload `DLS-Loader.ipa` with AltServer, Sideloadly or SideStore. On first launch
