@@ -1043,7 +1043,8 @@ extension SettingsViewController
             switch row
             {
             case .sendFeedback:
-                break
+                self.openWebURL(AppConstants.URLs.sideStoreIssues, preferredTintColor: .altPrimary)
+                self.tableView.deselectRow(at: indexPath, animated: true)
                 
             case .refreshSideJITServer:
                 let jitConfigView = SideJITServerConfigView()

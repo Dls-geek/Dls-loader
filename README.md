@@ -5,8 +5,9 @@ DLS Loader is an on-device iOS sideloading app. It installs, resigns and refresh
 keeps working after a reboot by refreshing apps in the background.
 
 The installer engine is the open-source **SideStore** engine (itself a fork of
-AltStore), kept intact underneath the DLS interface. Branding, credits, UI copy,
-bundle identity and documentation are DLS.
+AltStore), using the official [0.7.0-alpha source baseline](https://github.com/SideStore/SideStore/releases/tag/0.7.0-alpha)
+(source commit `6032424a`). DLS branding, credits, UI, bundle identity and build
+workflow are layered over that source.
 
 ---
 
@@ -65,10 +66,10 @@ Brand strings live in one place: `Shared/Brand.swift`.
 
 ## Network transport security
 
-App Transport Security rejects arbitrary public HTTP connections. Local-network
-HTTP remains enabled for device discovery and SideJIT, and narrowly scoped
-exceptions cover Apple's certificate and OCSP endpoints. User-added public
-sources, IPA downloads, and custom Anisette servers should use HTTPS.
+App Transport Security matches the upstream 0.7.0-alpha source and allows
+arbitrary HTTP connections. Prefer HTTPS for public sources, IPA downloads and
+custom Anisette servers; local SideJIT and device-discovery connections may use
+HTTP.
 
 ## Install
 
