@@ -148,12 +148,13 @@ enum BrandBackground
             if tableView.backgroundView?.tag != 0x4252414E { tableView.backgroundView = makeView() }
             tableView.backgroundColor = .clear
         }
-        else if !root.subviews.contains(where: { $0.tag == 0x4252414E })
+        else
         {
-            let background = makeView()
-            background.frame = root.bounds
-            background.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            root.insertSubview(background, at: 0)
+            // Do not insert a full-screen subview into generic controllers.
+            // UIHostingController may add its SwiftUI host view later in its own
+            // hierarchy, which can leave this background above and obscure it.
+            // A background color keeps pushed Settings content visible.
+            root.backgroundColor = .settingsBackground
         }
     }
 }
