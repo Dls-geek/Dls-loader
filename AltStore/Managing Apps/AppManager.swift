@@ -364,12 +364,12 @@ final class AppManager: ObservableObject, @unchecked Sendable
             var sourceData = [(objectID: NSManagedObjectID, sourceURL: URL)]()
             
             managedObjectContext.performAndWait {
-                let sources = Source.all(in: managedObjectContext).filter { $0.identifier != Source.altStoreIdentifier }
+                let sources = Source.all(in: managedObjectContext)
                 sourceData = sources.map { ($0.objectID, $0.sourceURL) }
             }
             
             guard !sourceData.isEmpty else {
-                completionHandler(.success((Set<Source>(), managedObjectContext)))
+                completionHandler(.failure(.init(OperationError.noSources)))
                 return
             }
             
@@ -1038,5 +1038,4 @@ extension AppManager: PipelineProgress, PipelineExecutionContext, PipelineErrorL
     }
 
 }
-
 
