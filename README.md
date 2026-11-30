@@ -77,7 +77,7 @@ AltWidget/           home/lock screen widget extension
 SideBackup/          helper app embedded as SideBackup.ipa for app backups
 Shared/              models, extensions and Brand.swift shared by the targets
 scripts/             dependency fetch, entitlements rendering, IPA verification
-docs/                gap analysis and release notes
+docs/                gap analysis and the old → new rebranding map
 Dependencies/        pinned Swift packages (SideSign, minimuxer) — fetched, not vendored
 ```
 
