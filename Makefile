@@ -136,9 +136,8 @@ pull:
 update: submodules
 
 submodules:
-	$(info Updating submodules…)
-
-	git submodule update --init --recursive --remote
+	$(info Resolving iOS build dependencies…)
+	@bash scripts/fetch-deps.sh
 
 ## -- QA Task Runners --
 
@@ -167,6 +166,13 @@ test:
 BUILD_CONFIG ?= Release
 MARKETING_VERSION ?= 
 BUNDLE_ID_SUFFIX ?= 
+# Derived identifiers — keep in sync with Build.xcconfig so the entitlements
+# rendered for ldid match the binary that was just archived.
+ORG_IDENTIFIER ?= com.dls
+DEVELOPMENT_TEAM ?= XYZ0123456
+APP_BUNDLE_ID := $(ORG_IDENTIFIER).loader$(BUNDLE_ID_SUFFIX)
+APP_GROUP_ID := group.$(APP_BUNDLE_ID)
+ENTITLEMENTS_DIR := build/entitlements
 # Common build settings for xcodebuild
 COMMON_BUILD_SETTINGS = \
 	-project AltStore.xcodeproj \
@@ -176,8 +182,8 @@ COMMON_BUILD_SETTINGS = \
 	CODE_SIGNING_REQUIRED=NO \
 	AD_HOC_CODE_SIGNING_ALLOWED=YES \
 	CODE_SIGNING_ALLOWED=NO \
-	DEVELOPMENT_TEAM=XYZ0123456 \
-	ORG_IDENTIFIER=com.SideStore
+	DEVELOPMENT_TEAM=$(DEVELOPMENT_TEAM) \
+	ORG_IDENTIFIER=$(ORG_IDENTIFIER)
 
 # Append MARKETING_VERSION if it’s not empty (coz otherwise the blank entry becomes override)
 ifneq ($(strip $(MARKETING_VERSION)),)
@@ -189,9 +195,10 @@ ifneq ($(strip $(BUNDLE_ID_SUFFIX)),)
 COMMON_BUILD_SETTINGS += BUNDLE_ID_SUFFIX=$(BUNDLE_ID_SUFFIX)
 endif
 
-build:
+build: submodules
 	@echo ">>>>>>>>> BUILD_CONFIG is set to '$(BUILD_CONFIG)', Building for $(BUILD_CONFIG) mode! <<<<<<<<<<"
 	@echo ""
+	@mkdir -p build
 	@xcodebuild archive -archivePath ./SideStore \
 		$(COMMON_BUILD_SETTINGS)
 
@@ -249,22 +256,27 @@ clean-build:
 	@echo "Cleaning build artifacts..."
 	@xcodebuild clean -project AltStore.xcodeproj -scheme SideStore
 
-fakesign-apps:
-	ldid -SAltStore/Resources/ReleaseEntitlements.plist SideStore.xcarchive/Products/Applications/SideStore.app/SideStore
-	ldid -SAltWidget/Resources/ReleaseEntitlements.plist SideStore.xcarchive/Products/Applications/SideStore.app/PlugIns/AltWidgetExtension.appex/AltWidgetExtension
+render-entitlements:
+	@bash scripts/render-entitlements.sh "$(ENTITLEMENTS_DIR)" "$(DEVELOPMENT_TEAM)" "$(APP_BUNDLE_ID)"
+
+fakesign-apps: render-entitlements
+	@test -d SideStore.xcarchive/Products/Applications/SideStore.app || { \
+		echo "Error: SideStore.xcarchive not found — run 'make build' first."; exit 1; }
+	ldid -S"$(ENTITLEMENTS_DIR)/app.plist" SideStore.xcarchive/Products/Applications/SideStore.app/SideStore
+	ldid -S"$(ENTITLEMENTS_DIR)/widget.plist" SideStore.xcarchive/Products/Applications/SideStore.app/PlugIns/AltWidgetExtension.appex/AltWidgetExtension
 
 fakesign-sidebackup:	
 	@echo ''
 	@echo "fake-signing sidebackup even though it will get resigned, only to retain its entitlements (appGroups)"
 	unzip -q -o SideStore.xcarchive/Products/Applications/SideStore.app/SideBackup.ipa -d SideStore.xcarchive/Products/Applications/SideStore.app/
-	ldid -SSideBackup/SideBackup.entitlements SideStore.xcarchive/Products/Applications/SideStore.app/Payload/SideBackup.app/SideBackup
+	ldid -S"$(ENTITLEMENTS_DIR)/sidebackup.plist" SideStore.xcarchive/Products/Applications/SideStore.app/Payload/SideBackup.app/SideBackup
 	pushd "SideStore.xcarchive/Products/Applications/SideStore.app/"  > /dev/null; \
 	rm -f     SideBackup.ipa; \
 	zip -r SideBackup.ipa Payload; \
 	popd  > /dev/null
 	@rm -rf SideStore.xcarchive/Products/Applications/SideStore.app/Payload
 
-fakesign: fakesign-apps fakesign-sidebackup				
+fakesign: fakesign-apps fakesign-sidebackup
 
 
 ipa:
@@ -368,11 +380,17 @@ copy-sidebackup: checkPaths
 ipa-sidebackup: checkPaths copy-sidebackup 
 # ipa-sidebackup: checkPaths copy-sidebackup fakesign-sidebackup
 	@echo "  Creating IPA for SideBackup"
+	@mkdir -p "$(TARGET_BUILD_DIR)"
 	@rm -rf 	"$(ALT_APP_PAYLOAD_DST)"
 	@mkdir -p 	"$(ALT_APP_PAYLOAD_DST)/$(TARGET_NAME)"
 	@echo " Copying from $(ALT_APP_SRC) into $(ALT_APP_PAYLOAD_DST)"
 	@cp -R -f	"$(ALT_APP_SRC)/." "$(ALT_APP_PAYLOAD_DST)/$(TARGET_NAME)"
-	@pushd 		"$(ALT_APP_DST_ARCHIVE)" && zip -r "../../$(ALT_APP_IPA_DST)" Payload || popd
+	@set -e; \
+		pushd "$(ALT_APP_DST_ARCHIVE)" > /dev/null; \
+		rm -f "../../$(ALT_APP_IPA_DST)"; \
+		zip -r "../../$(ALT_APP_IPA_DST)" Payload; \
+		popd > /dev/null
+	@test -f "$(ALT_APP_IPA_DST)" || { echo "Error: SideBackup.ipa was not produced"; exit 1; }
 	@echo "  IPA created: build/SideBackup.ipa"
 
 clean-sidebackup:
@@ -385,3 +403,9 @@ clean-sidebackup:
 clean: clean-sidebackup
 	@rm -rf SideStore.ipa
 	@rm -rf build/
+
+verify-ipa:
+	@bash scripts/verify-ipa.sh DLS-Loader.ipa "$(APP_BUNDLE_ID)"
+
+print-bundle-id:
+	@echo $(APP_BUNDLE_ID)

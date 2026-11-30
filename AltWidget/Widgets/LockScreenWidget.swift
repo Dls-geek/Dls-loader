@@ -27,7 +27,7 @@ struct TextLockScreenWidget: Widget
             }
             .supportedFamilies([.accessoryCircular])
             .configurationDisplayName("AltWidget (Text)")
-            .description("View remaining days until Dls-loader expires.")
+            .description("View remaining days until DLS Loader expires.")
         }
         else
         {
@@ -59,7 +59,7 @@ struct IconLockScreenWidget: Widget
             }
             .supportedFamilies([.accessoryCircular])
             .configurationDisplayName("AltWidget (Icon)")
-            .description("View remaining days until Dls-loader expires.")
+            .description("View remaining days until DLS Loader expires.")
         }
         else
         {

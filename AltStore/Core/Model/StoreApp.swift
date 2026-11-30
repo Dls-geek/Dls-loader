@@ -301,10 +301,9 @@ public class StoreApp: BaseEntity, Decodable
             do {
                 self.iconURL = try container.decode(URL.self, forKey: .iconURL)
             } catch {
-                if let rawURLString = try? container.decode(String.self, forKey: .iconURL),
-                   let placeholderURL = URL(string: "about:blank") {
-                    self.iconURL = placeholderURL
-                    debugLog("[StoreApp]: Warning: Failed to decode iconURL '\(rawURLString)' for app \(self.bundleIdentifier). Using placeholder.")
+                if let rawURLString = try? container.decode(String.self, forKey: .iconURL) {
+                    self.iconURL = AppConstants.Sources.sideStoreFallbackIconURL
+                    debugLog("[StoreApp]: Warning: Failed to decode iconURL '\(rawURLString)' for app \(self.bundleIdentifier). Using the DLS fallback icon.")
                 } else {
                     throw error
                 }
@@ -693,10 +692,10 @@ public extension StoreApp
         let placeholderChannel = ReleaseTrackType.stable.description
         
         let app = StoreApp(context: context)
-        app.name = "Dls-loader"
+        app.name = "DLS Loader"
         app.bundleIdentifier = placeholderBundleId
-        app.developerName = "Dls-loader"
-        app.localizedDescription = "Dls-loader"
+        app.developerName = "DLS Loader"
+        app.localizedDescription = "DLS Loader"
         app.iconURL = sideStoreAppIconURL        
         app.screenshotURLs = []
         app.sourceIdentifier = placeholderSourceID

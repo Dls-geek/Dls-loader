@@ -98,3 +98,12 @@ tmp
 
 scratch*.sh
 *.sh
+# --- DLS Loader: keep project documentation and build tooling tracked ---
+!README.md
+!docs/
+!docs/**
+!scripts/*.sh
+
+# Fetched by scripts/fetch-deps.sh — never commit the package checkouts
+Dependencies/
+!Dependencies/.gitkeep

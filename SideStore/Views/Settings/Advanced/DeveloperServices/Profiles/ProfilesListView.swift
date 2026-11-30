@@ -134,7 +134,7 @@ struct ProfilesListView: View {
             }
             SwiftUI.Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This will permanently delete all \(viewModel.profiles.count) provisioning profile(s) for team '\(viewModel.team?.name ?? "")' on Apple's developer portal. Dls-loader will automatically generate fresh profiles on next app install or refresh.")
+            Text("This will permanently delete all \(viewModel.profiles.count) provisioning profile(s) for team '\(viewModel.team?.name ?? "")' on Apple's developer portal. DLS Loader will automatically generate fresh profiles on next app install or refresh.")
         }
         .developerServicesToast(viewModel: viewModel)
     }

@@ -11,8 +11,8 @@ import Foundation
 // @livecontainer
 private extension Bundle {
     @objc dynamic static let activeBundle: Bundle = Bundle.main
-    @objc dynamic static let storeAppBundleIdentifier = "com.SideStore.SideStore"
-    @objc dynamic static let appbundleIdentifier = "com.SideStore.SideStore"
+    @objc dynamic static let storeAppBundleIdentifier = "com.dls.loader"
+    @objc dynamic static let appbundleIdentifier = "com.dls.loader"
 }
 
 public extension Bundle
@@ -25,7 +25,7 @@ public extension Bundle
             let info = activeBundle.infoDictionary
             let version = (info?["CFBundleShortVersionString"] as? String) ?? "?.?.?"
             let build = (info?["CFBundleVersion"] as? String).map { " (\($0))" } ?? "(????)"
-            return NSLocalizedString(String(format: "Dls-loader Version %@%@", version, build), comment: "Dls-loader Version")
+            return NSLocalizedString(String(format: "DLS Loader Version %@%@", version, build), comment: "DLS Loader Version")
         }()
         public static let activeBundleIdentifier: String = activeBundle.bundleIdentifier!
         public static let storeAppBundleIdentifier = Bundle.storeAppBundleIdentifier

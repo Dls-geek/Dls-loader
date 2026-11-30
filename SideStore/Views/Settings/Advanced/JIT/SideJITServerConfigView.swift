@@ -351,7 +351,7 @@ struct SideJITServerConfigView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
                 
-                Text("When Dls-loader triggers JIT, SideJITServer sends the debug attach signal and enables Just-In-Time execution instantly.")
+                Text("When DLS Loader triggers JIT, SideJITServer sends the debug attach signal and enables Just-In-Time execution instantly.")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }

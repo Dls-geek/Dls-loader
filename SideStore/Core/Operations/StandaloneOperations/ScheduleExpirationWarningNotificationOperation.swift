@@ -36,9 +36,9 @@ final class ScheduleExpirationWarningNotificationOperation: BaseStandaloneOperat
         }
 
         let milestones: [(id: String, timeBeforeExp: TimeInterval, title: String, body: String)] = [
-            ("24h", 24 * 60 * 60, "Dls-loader Expiring Soon", "Dls-loader will expire in 24 hours. Open the app and refresh it to prevent it from expiring."),
-            ("6h",   6 * 60 * 60, "Dls-loader Expiring Extremely Soon", "Dls-loader will expire in 6 hours! Refresh now to prevent expiration."),
-            ("0h",   0,           "Dls-loader Expired", "Dls-loader has expired. Please refresh or reinstall the app.")
+            ("24h", 24 * 60 * 60, "DLS Loader Expiring Soon", "DLS Loader will expire in 24 hours. Open the app and refresh it to prevent it from expiring."),
+            ("6h",   6 * 60 * 60, "DLS Loader Expiring Extremely Soon", "DLS Loader will expire in 6 hours! Refresh now to prevent expiration."),
+            ("0h",   0,           "DLS Loader Expired", "DLS Loader has expired. Please refresh or reinstall the app.")
         ]
 
         let allIdentifiers = milestones.map { "\(AppManager.expirationWarningNotificationID).\($0.id)" }

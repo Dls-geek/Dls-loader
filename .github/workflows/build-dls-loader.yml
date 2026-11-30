@@ -1,4 +1,4 @@
-name: Build Dls-loader IPA
+name: Build DLS Loader IPA
 
 on:
   workflow_dispatch:
@@ -6,34 +6,36 @@ on:
     branches: [main, master]
     paths-ignore:
       - '**.md'
+      - 'docs/**'
 
 concurrency:
   group: build-dls-loader-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    name: Build Dls-loader IPA
+    name: Build DLS Loader IPA
     runs-on: macos-26
-
+    timeout-minutes: 45
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
-      - name: Fetch iOS build dependencies
-        run: |
-          if [ ! -f Dependencies/minimuxer/Package.swift ]; then
-            rm -rf Dependencies/minimuxer
-            mkdir -p Dependencies/minimuxer
-            curl -fsSL "https://github.com/SideStore/minimuxer/archive/98c3c79982f813878e922ab42f9545314a700f0c.tar.gz" | tar -xz --strip-components=1 -C Dependencies/minimuxer
-          fi
-          if [ ! -f Dependencies/SideSign/Package.swift ]; then
-            rm -rf Dependencies/SideSign
-            mkdir -p Dependencies/SideSign
-            curl -fsSL "https://github.com/SideStore/SideSign/archive/a731c0d5a9a6617c7b385ae493e07ffb7f81cd5d.tar.gz" | tar -xz --strip-components=1 -C Dependencies/SideSign
-          fi
+      - name: Resolve iOS build dependencies
+        run: bash scripts/fetch-deps.sh
+
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/Developer/Xcode/DerivedData
+          key: spm-${{ runner.os }}-${{ hashFiles('Dependencies/SideSign/Package.swift', 'Dependencies/minimuxer/Package.swift') }}
+          restore-keys: |
+            spm-${{ runner.os }}-
 
       - name: Install build tools
         run: brew install ldid xcbeautify
@@ -43,25 +45,73 @@ jobs:
         with:
           xcode-version: "latest-stable"
 
-      - name: Build and package Dls-loader IPA
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build archive
         run: |
           mkdir -p build/logs
           set -o pipefail
           NSUnbufferedIO=YES make -B build 2>&1 | tee -a build/logs/build.log | xcbeautify --renderer github-actions
+
+      - name: Verify helper IPA was produced
+        run: |
+          if [ ! -f build/SideBackup.ipa ]; then
+            echo "::error::build/SideBackup.ipa was not produced by the archive phase"
+            exit 1
+          fi
+
+      - name: Package fakesigned IPA
+        run: |
           cp -f build/SideBackup.ipa SideStore.xcarchive/Products/Applications/SideStore.app/SideBackup.ipa
           make fakesign 2>&1 | tee -a build/logs/build.log
           make ipa 2>&1 | tee -a build/logs/build.log
-          mv SideStore.ipa Dls-loader.ipa
+          mv SideStore.ipa DLS-Loader.ipa
 
-      - name: Upload Dls-loader.ipa
+      - name: Verify IPA structure
+        run: |
+          BUNDLE_ID="$(make -s print-bundle-id)"
+          bash scripts/verify-ipa.sh DLS-Loader.ipa "${BUNDLE_ID}"
+
+      - name: Upload DLS-Loader.ipa
         uses: actions/upload-artifact@v4
         with:
-          name: Dls-loader-ipa
-          path: Dls-loader.ipa
+          name: DLS-Loader-ipa
+          path: DLS-Loader.ipa
+          retention-days: 30
 
-      - name: Upload build logs on failure
-        if: failure()
+      - name: Set release version
+        id: version
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          tag="v1.0.${GITHUB_RUN_NUMBER}"
+          # Never try to move an existing tag: fall back to a run-unique suffix.
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            tag="${tag}-${short_sha}"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${short_sha}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: DLS Loader ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            Automatic build of commit ${{ steps.version.outputs.short_sha }}.
+            Download **DLS-Loader.ipa** below.
+          files: DLS-Loader.ipa
+
+      - name: Upload build logs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-logs
           path: build/logs/build.log
+          if-no-files-found: ignore

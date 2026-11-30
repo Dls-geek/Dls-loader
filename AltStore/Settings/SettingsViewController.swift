@@ -324,8 +324,8 @@ private extension SettingsViewController
         let appVersionAttr = NSAttributedString(
             string: appVersion,
             attributes: [
-                .font: UIFont.systemFont(ofSize: 14),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.7),
+                .font: UIFont.preferredFont(forTextStyle: .subheadline),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.8),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -333,8 +333,8 @@ private extension SettingsViewController
         let iosVersionAttr = NSAttributedString(
             string: "\n" + iosVersion,
             attributes: [
-                .font: UIFont.systemFont(ofSize: 12),
-                .foregroundColor: UIColor.white.withAlphaComponent(0.5),
+                .font: UIFont.preferredFont(forTextStyle: .footnote),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.65),
                 .paragraphStyle: paragraphStyle
             ]
         )
@@ -344,7 +344,7 @@ private extension SettingsViewController
         fullString.append(NSAttributedString(
             string: "\nMade by \(DlsCredits.creator)\n\(DlsCredits.githubDisplay)",
             attributes: [
-                .font: UIFont.boldSystemFont(ofSize: 12),
+                .font: UIFontMetrics(forTextStyle: .footnote).scaledFont(for: .boldSystemFont(ofSize: 13)),
                 .foregroundColor: UIColor.white.withAlphaComponent(0.8),
                 .paragraphStyle: paragraphStyle
             ]
@@ -440,7 +440,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Sign in with your Apple ID to install and refresh apps with Dls-loader.", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Sign in with your Apple ID to install and refresh apps with DLS Loader.", comment: "")
             }
             
         case .patreon:
@@ -467,7 +467,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow Dls-loader to keep your device awake during a refresh or install of any apps.", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow DLS Loader to keep your device awake during a refresh or install of any apps.", comment: "")
             }
             
         case .display:
@@ -477,7 +477,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Personalize your Dls-loader experience.", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Personalize your DLS Loader experience.", comment: "")
             }
             
             
@@ -727,7 +727,7 @@ private extension SettingsViewController
     func clearCache()
     {
         let makeCacheTitle: (String) -> String = { sizeString in
-            String(format: NSLocalizedString("Are you sure you want to clear Dls-loader's cache?\n\nCache Size: %@", comment: ""), sizeString)
+            String(format: NSLocalizedString("Are you sure you want to clear DLS Loader's cache?\n\nCache Size: %@", comment: ""), sizeString)
         }
         let alertController = UIAlertController(title: makeCacheTitle(NSLocalizedString("Calculating…", comment: "")),
                                                 message: NSLocalizedString("This will remove all temporary files as well as backups for uninstalled apps.", comment: ""),
@@ -794,7 +794,7 @@ private extension SettingsViewController
 {
     @objc func openPatreonSettings(_ notification: Notification)
     {
-        // Support/Patreon screen is disabled in Dls-loader.
+        // Support/Patreon screen is disabled in DLS Loader.
     }
 
     @objc func openErrorLog(_: Notification) {
@@ -1043,7 +1043,8 @@ extension SettingsViewController
             switch row
             {
             case .sendFeedback:
-                break
+                self.openWebURL(AppConstants.URLs.sideStoreIssues, preferredTintColor: .altPrimary)
+                self.tableView.deselectRow(at: indexPath, animated: true)
                 
             case .refreshSideJITServer:
                 let jitConfigView = SideJITServerConfigView()
@@ -1066,7 +1067,7 @@ extension SettingsViewController
                 let documentsPath = fm.documentsDirectory.appendingPathComponent("/\(filename)")
                 let alertController = UIAlertController(
                     title: NSLocalizedString("Are you sure to reset the pairing file?", comment: ""),
-                    message: NSLocalizedString("You can reset the pairing file when you cannot sideload apps or enable JIT. You need to restart Dls-loader.", comment: ""),
+                    message: NSLocalizedString("You can reset the pairing file when you cannot sideload apps or enable JIT. You need to restart DLS Loader.", comment: ""),
                     preferredStyle: UIAlertController.Style.actionSheet)
                 
                 alertController.addAction(UIAlertAction(title: NSLocalizedString("Delete and Reset", comment: ""), style: .destructive){ _ in
@@ -1076,7 +1077,7 @@ extension SettingsViewController
                         NSLog("Pairing File Reseted")
                     }
                     self.tableView.deselectRow(at: indexPath, animated: true)
-                    let dialogMessage = UIAlertController(title: NSLocalizedString("Pairing File Reset", comment: ""), message: NSLocalizedString("Please restart Dls-loader", comment: ""), preferredStyle: .alert)
+                    let dialogMessage = UIAlertController(title: NSLocalizedString("Pairing File Reset", comment: ""), message: NSLocalizedString("Please restart DLS Loader", comment: ""), preferredStyle: .alert)
                     self.present(dialogMessage, animated: true, completion: nil)
                 })
                 alertController.addAction(.cancel)
@@ -1091,7 +1092,7 @@ extension SettingsViewController
                     selected: UserDefaults.standard.menuAnisetteURL,
                     onResetAdiPb: { [weak self] in
                         guard let self = self else { return }
-                        ToastView(text: "Cleared adi.pb!", detailText: "You will need to log back into Apple ID in Dls-loader.")
+                        ToastView(text: "Cleared adi.pb!", detailText: "You will need to log back into Apple ID in DLS Loader.")
                             .show(in: self)
                     }
                 )

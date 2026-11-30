@@ -552,7 +552,7 @@ struct AnisetteServersView: View {
                     } header: {
                         Text("Customization")
                     } footer: {
-                        Text("Control if Dls-loader automatically rotates/retries servers upon failure.")
+                        Text("Control if DLS Loader automatically rotates/retries servers upon failure.")
                     }
 
                     // Bottom spacing section

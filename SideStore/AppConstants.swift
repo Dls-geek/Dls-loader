@@ -30,10 +30,11 @@ public enum AppConstants {
     
     public enum Sources {
         public static let fetchTimeout: TimeInterval  = 3.0
-        public static let defaultSourcesURL           = URL(string: "about:blank")!
-        public static let sideStoreCommunitySourceURL = URL(string: "https://localhost/dls-loader")!
-        public static let sideStoreFallbackIconURL    = URL(string: "about:blank")!
-        public static let sideStoreWebsite            = URL(string: "about:blank")!
+        public static let defaultSourcesURL           = URL(string: "https://sidestore.io/default-sources")!
+        public static let sideStoreCommunitySourceURL = URL(string: "https://sidestore.io/apps-v2.json/")!
+        // Shown when a source omits an icon, so it has to be a DLS asset.
+        public static let sideStoreFallbackIconURL    = URL(string: "https://raw.githubusercontent.com/dls-anon8/Dls-loader/main/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/180.png")!
+        public static let sideStoreWebsite            = Brand.websiteURL
     }
     
     public enum Bonjour {
@@ -128,13 +129,13 @@ public enum AppConstants {
         public static let appleAuthDevices          = Constants.URLs.appleAuthDevices
         public static let appleAccount              = URL(string: "https://account.apple.com")!
 
-        // Disabled external documentation & community URLs
-        public static let pairingDocumentation      = URL(string: "about:blank")!
-        public static let errorCodesDocumentation   = URL(string: "about:blank")!
-        public static let sideStoreWebsite          = URL(string: "about:blank")!
-        public static let sideStoreGitHub           = URL(string: "about:blank")!
-        public static let sideStoreIssues           = URL(string: "about:blank")!
-        public static let sideStoreDiscord          = URL(string: "about:blank")!
+        // Documentation and support links use DLS's repository unless DLS adds dedicated docs.
+        public static let pairingDocumentation      = Brand.websiteURL
+        public static let errorCodesDocumentation   = Brand.issuesURL
+        public static let sideStoreWebsite          = Brand.websiteURL
+        public static let sideStoreGitHub           = Brand.githubURL
+        public static let sideStoreIssues           = Brand.issuesURL
+        public static let sideStoreDiscord          = URL(string: "https://discord.gg/sidestore")!
     }
 
     public enum Minimuxer {

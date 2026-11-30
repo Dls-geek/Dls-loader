@@ -65,7 +65,7 @@ private extension RefreshAttemptsViewController
         
         let placeholderView = PlaceholderView()
         placeholderView.textLabel.text = NSLocalizedString("No Refresh Attempts", comment: "")
-        placeholderView.detailTextLabel.text = NSLocalizedString("The more you use Dls-loader, the more often iOS will allow it to refresh apps in the background.", comment: "")
+        placeholderView.detailTextLabel.text = NSLocalizedString("The more you use DLS Loader, the more often iOS will allow it to refresh apps in the background.", comment: "")
         dataSource.placeholderView = placeholderView
         
         return dataSource

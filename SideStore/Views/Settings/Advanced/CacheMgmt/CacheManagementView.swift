@@ -19,7 +19,7 @@ struct CacheManagementView: View {
                     .scaleEffect(1.1)
             } else {
                 List {
-                    Section(header: Text("Internal App Cache"), footer: Text("Cached unzipped app bundles stored in Dls-loader's private container. These are used during automatic background refreshes and resigns.")) {
+                    Section(header: Text("Internal App Cache"), footer: Text("Cached unzipped app bundles stored in DLS Loader's private container. These are used during automatic background refreshes and resigns.")) {
                         if viewModel.internalApps.isEmpty {
                             Text("No cached internal apps.")
                                 .foregroundColor(.secondary)
@@ -99,7 +99,7 @@ struct CacheManagementView: View {
             let appName = viewModel.itemToDelete?.name ?? "this app"
             return Alert(
                 title: Text("Delete Cached App?"),
-                message: Text("If deleted, Dls-loader will require the original IPA file during reinstall, backup, resign, or refresh procedures. Are you sure you want to delete the cached app bundle for “\(appName)” ?"),
+                message: Text("If deleted, DLS Loader will require the original IPA file during reinstall, backup, resign, or refresh procedures. Are you sure you want to delete the cached app bundle for “\(appName)” ?"),
                 primaryButton: .destructive(Text("Delete")) {
                     if let item = viewModel.itemToDelete {
                         viewModel.deleteItem(item)

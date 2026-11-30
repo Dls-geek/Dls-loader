@@ -76,7 +76,7 @@ public enum OperationError: LocalizedError, CustomNSError, Sendable, Equatable {
         case .notAuthenticated:
             return "You are not signed in."
         case .unknownUDID:
-            return "Dls-loader could not determine this device's UDID. Please replace your pairing file."
+            return "DLS Loader could not determine this device's UDID. Please replace your pairing file."
         case .invalidApp(let reason):
             if let reason, !reason.isEmpty {
                 return "The app is in an invalid format: \(reason)"
@@ -91,18 +91,18 @@ public enum OperationError: LocalizedError, CustomNSError, Sendable, Equatable {
         case .maximumAppIDLimitReached:
             return "Cannot register more than 10 App IDs within a 7 day period."
         case .noSources:
-            return "There are no Dls-loader sources."
+            return "There are no DLS Loader sources."
         case .noInstalledApps:
             return "There are no active sideloaded apps to refresh."
         case .openAppFailed(let name):
             let app = name ?? "The app"
-            return "Dls-loader was denied permission to launch \(app)."
+            return "DLS Loader was denied permission to launch \(app)."
         case .missingAppGroup:
-            return "Dls-loader's shared app group could not be accessed."
+            return "DLS Loader's shared app group could not be accessed."
         case .forbidden(let reason, _, _):
             return reason ?? "The operation is forbidden."
         case .sourceNotAdded(let name):
-            return "The source “\(name)” is not added to Dls-loader."
+            return "The source “\(name)” is not added to DLS Loader."
         case .appNotFound(let name):
             let app = name ?? "The app"
             return "\(app) could not be found."
@@ -146,9 +146,9 @@ public enum OperationError: LocalizedError, CustomNSError, Sendable, Equatable {
             return "You do not appear to be connected to VPN.\n\nPlease make sure LocalDevVPN is connected and running! If the issue persists, replace your pairing with iloader or try restarting the device."
         case .noDevice(let reason):
             if let reason, !reason.isEmpty {
-                return "Dls-loader is unable to reach the device endpoint:\n\(reason)\n\nPlease check your Connection Configuration in Settings."
+                return "DLS Loader is unable to reach the device endpoint:\n\(reason)\n\nPlease check your Connection Configuration in Settings."
             }
-            return "Dls-loader is unable to reach the device endpoint.\n\nPlease check your Connection Configuration in Settings to ensure the IP and endpoint are correct."
+            return "DLS Loader is unable to reach the device endpoint.\n\nPlease check your Connection Configuration in Settings to ensure the IP and endpoint are correct."
         case .notReachable(let reason):
             return reason.isEmpty ? "Device is not reachable at the specified IP or Endpoint." : reason
         case .invalidPairingFile(let reason):
@@ -159,7 +159,7 @@ public enum OperationError: LocalizedError, CustomNSError, Sendable, Equatable {
         case .minimuxerNotStarted:
             return "Minimuxer has not been started yet.\n\nPlease complete pairing or start minimuxer before performing operations."
         case .pairingNotComplete:
-            return "Pairing Required:\nWithout a valid pairing file, Dls-loader operations cannot connect to your device. Please pair your device or import a valid pairing file."
+            return "Pairing Required:\nWithout a valid pairing file, DLS Loader operations cannot connect to your device. Please pair your device or import a valid pairing file."
         case .missingAppBundle:
             return "The app bundle could not be found."
         case .missingInfoPlist:

@@ -45,7 +45,7 @@ struct BackupErrorLocalizer {
             if let appGroup = appGroup {
                 return String(format: NSLocalizedString("The app group “%@” could not be found.", comment: ""), appGroup)
             } else {
-                return NSLocalizedString("The Dls-loader app group could not be found.", comment: "")
+                return NSLocalizedString("The DLS Loader app group could not be found.", comment: "")
             }
         case .randomError:
             return NSLocalizedString("A random error occurred.", comment: "")

@@ -26,7 +26,7 @@ final class UninstallAppOperation: BasePipelineOperation<InstallAppOperationCont
         
         let bundleID = await installedApp.managedObjectContext?.perform { installedApp.bundleIdentifier }
         if bundleID?.isAltStoreAppID == true {
-            throw OperationError.invalidParameters("Dls-loader cannot delete itself.")
+            throw OperationError.invalidParameters("DLS Loader cannot delete itself.")
         }
         
         let resignedBundleIdentifier = await installedApp.managedObjectContext?.perform {

@@ -75,7 +75,7 @@ class ImportAccountAlertController: UIAlertController {
                 UserDefaults.standard.acctFileChecksum = checksum
                 let toastView = ToastView(
                     text: NSLocalizedString("Successfully imported '\(account.email)'!", comment: ""),
-                    detailText: "Dls-loader should be fully operational!"
+                    detailText: "DLS Loader should be fully operational!"
                 )
                 toastView.show(in: presentingVC)
             } catch {

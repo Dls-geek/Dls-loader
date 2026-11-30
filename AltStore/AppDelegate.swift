@@ -412,7 +412,7 @@ extension AppDelegate
             
             let content = UNMutableNotificationContent()
             content.title = NSLocalizedString("App Refresh Tip", comment: "")
-            content.body = NSLocalizedString("The more you open Dls-loader, the more chances it's given to refresh apps in the background.", comment: "")
+            content.body = NSLocalizedString("The more you open DLS Loader, the more chances it's given to refresh apps in the background.", comment: "")
             
             let request = UNNotificationRequest(identifier: "background-refresh-reminder5", content: content, trigger: trigger)
             UNUserNotificationCenter.current().add(request)
@@ -546,7 +546,7 @@ private extension AppDelegate
                     }
                     else
                     {
-                        content.title = NSLocalizedString("Dls-loader", comment: "")
+                        content.title = NSLocalizedString("DLS Loader", comment: "")
                     }
                     
                     content.body = newsItem.title
