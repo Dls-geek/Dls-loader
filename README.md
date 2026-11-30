@@ -1,29 +1,90 @@
-# Dls-loader
+# DLS Loader
 
-## Build Dls-loader.ipa for free without a Mac (using GitHub)
+DLS Loader is an on-device iOS sideloading app. It installs, resigns and refreshes
+`.ipa` files on a non-jailbroken iPhone or iPad using your own Apple ID, and it
+keeps working after a reboot by refreshing apps in the background.
 
-You do not need a Mac or a paid Apple Developer account. GitHub includes free cloud Mac builders that compile this source into `Dls-loader.ipa` for you.
+The installer engine is the open-source **SideStore** engine (itself a fork of
+AltStore), kept intact underneath the DLS interface. Branding, credits, UI copy,
+bundle identity and documentation are DLS.
 
-### Steps (works from Windows, Linux, Android, or iPhone browser)
+---
 
-1. Sign in to [github.com](https://github.com) and create a **New repository** (choose **Public** for unlimited free Mac build minutes, or **Private** for free monthly minutes). Check **Add a README file**, then click **Create repository**.
-2. Open your new repository, click the green **`<> Code`** button → **Codespaces** tab → **Create codespace on main**.
-3. Wait for the browser workspace to load, then drag and drop `Dls-loader-source_v2.zip` into the file explorer on the left.
-4. In the terminal at the bottom of the page, run:
-   ```bash
-   unzip -o Dls-loader-source_v2.zip
-   cp -a Dls-loader/. .
-   rm -rf Dls-loader Dls-loader-source_v2.zip
-   git add -A
-   git commit -m "Add Dls-loader source"
-   git push
-   ```
-5. Go back to your repository on GitHub and open the **Actions** tab.
-6. Wait ~10–15 minutes for **Build Dls-loader IPA** to finish with a green checkmark, click the completed run, and download **`Dls-loader.ipa`** under **Artifacts**.
-7. Install `Dls-loader.ipa` on your iPhone using AltServer (Windows), Sideloadly (Windows), or SideStore.
+## Build `DLS-Loader.ipa` without a Mac
 
-## Credits
+The repository ships a GitHub Actions pipeline that builds and verifies the IPA on
+a hosted macOS runner.
 
-Created by **banglar@pirate** — all credit to banglar@pirate.
+1. Fork or clone this repository on GitHub.
+2. Open **Actions → Build DLS Loader IPA → Run workflow**.
+3. Wait roughly 10–15 minutes for the green checkmark.
+4. Download **DLS-Loader-ipa** from the run's *Artifacts* section (or grab the
+   `DLS-Loader.ipa` attached to the release the workflow publishes).
 
-GitHub: https://github.com/Dls-geek/Dls-loader
+The workflow fails loudly if the helper IPA, the widget extension, the entitlements
+or the bundle layout are wrong — see `scripts/verify-ipa.sh`.
+
+## Build locally (macOS)
+
+Requirements: macOS with Xcode 16 or newer, Homebrew, `ldid`, and the two pinned
+Swift packages (fetched automatically).
+
+```bash
+brew install ldid xcbeautify
+bash scripts/fetch-deps.sh        # materialises Dependencies/SideSign + minimuxer
+make build                        # xcodebuild archive -> SideStore.xcarchive
+make fakesign                     # ldid with generated entitlements
+make ipa                          # zips Payload -> SideStore.ipa
+mv SideStore.ipa DLS-Loader.ipa
+make verify-ipa                   # structural validation
+```
+
+`make build` already runs the dependency fetch, so `scripts/fetch-deps.sh` is only
+needed for a first-time or repaired checkout.
+
+## Configuration
+
+All identifiers derive from two values in `Build.xcconfig` and the matching
+variables at the top of the `Makefile`:
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `ORG_IDENTIFIER` | `com.dls` | Bundle id becomes `com.dls.loader` |
+| `BUNDLE_ID_SUFFIX` | *(empty)* | Appended to the bundle id, e.g. `.beta` |
+| `DEVELOPMENT_TEAM` | `XYZ0123456` | Team id embedded in fakesigned entitlements |
+
+Entitlements are generated at packaging time from these values, so the app group
+(`group.<bundle-id>`) always matches the binary. Override on the command line:
+
+```bash
+make build BUNDLE_ID_SUFFIX=.beta DEVELOPMENT_TEAM=ABCDE12345
+make fakesign BUNDLE_ID_SUFFIX=.beta DEVELOPMENT_TEAM=ABCDE12345
+```
+
+Brand strings live in one place: `Shared/Brand.swift`.
+
+## Install
+
+Sideload `DLS-Loader.ipa` with AltServer, Sideloadly or SideStore. On first launch
+the app asks for a pairing file and an Apple ID; both stay on the device.
+
+## Project layout
+
+```
+AltStore/            UIKit app shell: browse, app detail, my apps, settings
+SideStore/           installer engine: auth, signing, pipelines, pairing, VPN
+AltWidget/           home/lock screen widget extension
+SideBackup/          helper app embedded as SideBackup.ipa for app backups
+Shared/              models, extensions and Brand.swift shared by the targets
+scripts/             dependency fetch, entitlements rendering, IPA verification
+docs/                gap analysis and release notes
+Dependencies/        pinned Swift packages (SideSign, minimuxer) — fetched, not vendored
+```
+
+## Credits and licence
+
+DLS Loader is built on the SideStore engine, which is built on AltStore by
+Riley Testut. Both are licensed under the **AGPL-3.0**; see `LICENSE`. If you
+distribute a modified build, you must publish the corresponding source.
+
+DLS branding, interface copy and documentation: DLS.

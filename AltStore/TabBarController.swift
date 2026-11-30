@@ -1,6 +1,6 @@
 //
 //  TabBarController.swift
-//  Dls-loader
+//  DLS Loader
 //
 
 @preconcurrency import UIKit
@@ -84,7 +84,7 @@ extension TabBarController
 {
     @objc func presentSources(_ sender: Any)
     {
-        // Sources tab is intentionally hidden in Dls-loader.
+        // Sources tab is intentionally hidden in DLS Loader.
     }
 }
 
@@ -189,13 +189,13 @@ extension TabBarController: UINavigationControllerDelegate
 }
 
 
-// MARK: - Dls-loader credits
+// MARK: - DLS Loader credits
 
 enum DlsCredits
 {
-    static let creator = "banglar@pirate"
-    static let githubDisplay = "github.com/dls-anon8/Dls-loader"
-    static let githubURL = URL(string: "https://github.com/dls-anon8/Dls-loader")!
+    static let creator = Brand.creator
+    static let githubDisplay = Brand.githubDisplay
+    static let githubURL = Brand.githubURL
     
     static func labels(in view: UIView) -> [UILabel]
     {
@@ -234,7 +234,7 @@ final class FooterTapHandler: NSObject
 
 enum BrandTheme
 {
-    // Palette from the Dls-loader design.
+    // Palette from the DLS Loader design.
     static let accentColor = UIColor(red: 20/255, green: 126/255, blue: 251/255, alpha: 1)      // #147EFB
     static let selectedTabColor = UIColor(red: 66/255, green: 165/255, blue: 255/255, alpha: 1) // #42A5FF
     static let cardColor = UIColor(red: 21/255, green: 24/255, blue: 32/255, alpha: 0.74)       // #151820

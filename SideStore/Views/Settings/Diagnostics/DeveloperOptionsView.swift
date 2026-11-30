@@ -77,7 +77,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Dls-loader Verbose Logging", isOn: Binding(
+                        toggleRow(title: "DLS Loader Verbose Logging", isOn: Binding(
                             get: { isSideStoreVerboseLoggingEnabled },
                             set: { newValue in
                                 isSideStoreVerboseLoggingEnabled = newValue
@@ -503,7 +503,7 @@ struct DeveloperOptionsView: View {
             }
             SwiftUI.Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Deleting the database will remove all app entries and sources from Dls-loader.")
+            Text("Deleting the database will remove all app entries and sources from DLS Loader.")
         }
         .alert("Clear Refresh Attempts", isPresented: $showClearRefreshAttemptsConfirmation) {
             SwiftUI.Button("Clear", role: .destructive) {
@@ -530,7 +530,7 @@ struct DeveloperOptionsView: View {
             }
             SwiftUI.Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Do you want to clear all keychain items related to this Dls-loader instance?")
+            Text("Do you want to clear all keychain items related to this DLS Loader instance?")
         }
         .onAppear {
             tcpProbeTimeoutText = String(minimuxerGetDeviceProbeTimeout())
@@ -547,7 +547,7 @@ struct DeveloperOptionsView: View {
             do {
                 try ImportExport.importAccountJSON(from: url)
                 let email = AuthManager.shared.currentAppleID ?? ""
-                let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "Dls-loader should be fully operational!")
+                let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "DLS Loader should be fully operational!")
                 toastView.show(in: top)
             } catch {
                 let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", comment: ""), detailText: error.localizedDescription)
@@ -566,7 +566,7 @@ struct DeveloperOptionsView: View {
             do {
                 try ImportExport.importAccountJSON(from: url)
                 let email = AuthManager.shared.currentAppleID ?? ""
-                let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "Dls-loader should be fully operational!")
+                let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "DLS Loader should be fully operational!")
                 toastView.show(in: top)
             } catch {
                 let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", comment: ""), detailText: error.localizedDescription)

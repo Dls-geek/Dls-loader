@@ -49,7 +49,7 @@ extension AppSnapshot
         let longRefreshedDate = Calendar.current.date(byAdding: .day, value: -100, to: Date()) ?? Date()
         let longExpirationDate = Calendar.current.date(byAdding: .day, value: 365, to: longRefreshedDate) ?? Date()
         
-        let altstore = AppSnapshot(name: "Dls-loader",
+        let altstore = AppSnapshot(name: "DLS Loader",
                                    bundleIdentifier: "com.rileytestut.AltStore",
                                    expirationDate: shortExpirationDate,
                                    refreshedDate: shortRefreshedDate,

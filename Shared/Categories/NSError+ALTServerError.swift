@@ -220,7 +220,7 @@ extension NSError {
                 #if os(macOS)
                 return NSLocalizedString("There was an error connecting to the device.", comment: "")
                 #else
-                return NSLocalizedString("Could not establish a connection to Dls-loader.", comment: "")
+                return NSLocalizedString("Could not establish a connection to DLS Loader.", comment: "")
                 #endif
             }
             return nil
@@ -255,25 +255,25 @@ extension NSError {
             #if os(macOS)
             return NSLocalizedString("There was an error connecting to the device.", comment: "")
             #else
-            return NSLocalizedString("Could not connect to Dls-loader.", comment: "")
+            return NSLocalizedString("Could not connect to DLS Loader.", comment: "")
             #endif
             
         case .lostConnection:
-            return NSLocalizedString("Lost connection to Dls-loader.", comment: "")
+            return NSLocalizedString("Lost connection to DLS Loader.", comment: "")
             
         case .deviceNotFound:
-            return NSLocalizedString("Dls-loader could not find this device.", comment: "")
+            return NSLocalizedString("DLS Loader could not find this device.", comment: "")
             
         case .deviceWriteFailed:
-            return NSLocalizedString("Dls-loader could not write data to this device.", comment: "")
+            return NSLocalizedString("DLS Loader could not write data to this device.", comment: "")
             
         case .invalidRequest:
             let underlyingError = self.userInfo[NSUnderlyingErrorKey] as? NSError
-            return underlyingError?.localizedFailureReason ?? NSLocalizedString("Dls-loader received an invalid request.", comment: "")
+            return underlyingError?.localizedFailureReason ?? NSLocalizedString("DLS Loader received an invalid request.", comment: "")
             
         case .invalidResponse:
             let underlyingError = self.userInfo[NSUnderlyingErrorKey] as? NSError
-            return underlyingError?.localizedFailureReason ?? NSLocalizedString("Dls-loader sent an invalid response.", comment: "")
+            return underlyingError?.localizedFailureReason ?? NSLocalizedString("DLS Loader sent an invalid response.", comment: "")
             
         case .invalidApp:
             return NSLocalizedString("The app is in an invalid format.", comment: "")
@@ -292,15 +292,15 @@ extension NSError {
             let appName = self.userInfo[ALTAppNameErrorKey] as? String
             let osVersion = self.altserver_osVersion
             if appName == nil || osVersion == nil {
-                return NSLocalizedString("Your device must be running iOS 15.0 or later to install Dls-loader.", comment: "")
+                return NSLocalizedString("Your device must be running iOS 15.0 or later to install DLS Loader.", comment: "")
             }
             return String(format: NSLocalizedString("%@ requires %@ or later.", comment: ""), appName!, osVersion!)
             
         case .unknownRequest:
-            return NSLocalizedString("Dls-loader does not support this request.", comment: "")
+            return NSLocalizedString("DLS Loader does not support this request.", comment: "")
             
         case .unknownResponse:
-            return NSLocalizedString("Dls-loader received an unknown response.", comment: "")
+            return NSLocalizedString("DLS Loader received an unknown response.", comment: "")
             
         case .invalidAnisetteData:
             return NSLocalizedString("The provided anisette data is invalid.", comment: "")
@@ -348,7 +348,7 @@ extension NSError {
             
         case .maximumFreeAppLimitReached:
             #if os(macOS)
-            return NSLocalizedString("Please deactivate a sideloaded app with Dls-loader in order to install another app.\n\nIf you're running iOS 13.5 or later, make sure 'Offload Unused Apps' is disabled in Settings > iTunes & App Stores, then install or delete all offloaded apps to prevent them from erroneously counting towards this limit.", comment: "")
+            return NSLocalizedString("Please deactivate a sideloaded app with DLS Loader in order to install another app.\n\nIf you're running iOS 13.5 or later, make sure 'Offload Unused Apps' is disabled in Settings > iTunes & App Stores, then install or delete all offloaded apps to prevent them from erroneously counting towards this limit.", comment: "")
             #else
             return NSLocalizedString("Please deactivate a sideloaded app in order to install another one.\n\nIf you're running iOS 13.5 or later, make sure “Offload Unused Apps” is disabled in Settings > iTunes & App Stores, then install or delete all offloaded apps.", comment: "")
             #endif
@@ -415,22 +415,22 @@ extension NSError {
             
         case .invalidRequest:
             let deviceName = (self.userInfo[ALTDeviceNameErrorKey] as? String) ?? NSLocalizedString("The device", comment: "")
-            return String(format: NSLocalizedString("%@ received an invalid request from Dls-loader.", comment: ""), deviceName)
+            return String(format: NSLocalizedString("%@ received an invalid request from DLS Loader.", comment: ""), deviceName)
             
         case .invalidResponse:
             let deviceName = (self.userInfo[ALTDeviceNameErrorKey] as? String) ?? NSLocalizedString("the device", comment: "")
-            return String(format: NSLocalizedString("Dls-loader received an invalid response from %@.", comment: ""), deviceName)
+            return String(format: NSLocalizedString("DLS Loader received an invalid response from %@.", comment: ""), deviceName)
             
         case .usbmuxd:
             return NSLocalizedString("There was an issue communicating with the usbmuxd daemon.", comment: "")
             
         case .ssl:
             let deviceName = (self.userInfo[ALTDeviceNameErrorKey] as? String) ?? NSLocalizedString("the device", comment: "")
-            return String(format: NSLocalizedString("Dls-loader could not establish a secure connection to %@.", comment: ""), deviceName)
+            return String(format: NSLocalizedString("DLS Loader could not establish a secure connection to %@.", comment: ""), deviceName)
             
         case .timedOut:
             let deviceName = (self.userInfo[ALTDeviceNameErrorKey] as? String) ?? NSLocalizedString("the device", comment: "")
-            return String(format: NSLocalizedString("Dls-loader's connection to %@ timed out.", comment: ""), deviceName)
+            return String(format: NSLocalizedString("DLS Loader's connection to %@ timed out.", comment: ""), deviceName)
         }
     }
     

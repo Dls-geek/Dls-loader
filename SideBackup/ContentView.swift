@@ -61,7 +61,7 @@ struct ContentView: View {
                         .foregroundColor(Color("Text"))
                         .multilineTextAlignment(.center)
                     
-                    Text(String(format: NSLocalizedString("Refresh %@ in Dls-loader to continue using it.", comment: ""),
+                    Text(String(format: NSLocalizedString("Refresh %@ in DLS Loader to continue using it.", comment: ""),
                                 Bundle.main.appName ?? NSLocalizedString("this app", comment: "")))
                         .font(.body)
                         .foregroundColor(Color("Text"))

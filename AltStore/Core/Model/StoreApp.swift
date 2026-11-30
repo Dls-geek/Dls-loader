@@ -693,10 +693,10 @@ public extension StoreApp
         let placeholderChannel = ReleaseTrackType.stable.description
         
         let app = StoreApp(context: context)
-        app.name = "Dls-loader"
+        app.name = "DLS Loader"
         app.bundleIdentifier = placeholderBundleId
-        app.developerName = "Dls-loader"
-        app.localizedDescription = "Dls-loader"
+        app.developerName = "DLS Loader"
+        app.localizedDescription = "DLS Loader"
         app.iconURL = sideStoreAppIconURL        
         app.screenshotURLs = []
         app.sourceIdentifier = placeholderSourceID

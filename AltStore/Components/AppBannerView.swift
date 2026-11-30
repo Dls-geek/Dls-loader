@@ -397,7 +397,7 @@ private extension AppBannerView
             #if !os(tvOS)
             self.backgroundEffectView.effect = UIBlurEffect(style: .systemUltraThinMaterialDark)
             #endif
-            // Neutral glass card (matches the Dls-loader design): dark tint, hairline border.
+            // Neutral glass card (matches the DLS Loader design): dark tint, hairline border.
             self.backgroundEffectView.contentView.backgroundColor = UIColor(red: 21/255, green: 24/255, blue: 32/255, alpha: 0.74)
             self.backgroundEffectView.backgroundColor = nil
             self.layer.borderWidth = 1

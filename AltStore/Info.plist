@@ -34,7 +34,7 @@
 		</dict>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Dls-loader</string>
+	<string>DLS Loader</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
@@ -53,7 +53,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>DLS Loader</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -64,9 +64,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>Dls-loader General</string>
+			<string>DLS Loader General</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>dlsloader</string>
 				<string>sidestore</string>
 			</array>
 		</dict>
@@ -74,9 +75,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>Dls-loader Backup</string>
+			<string>DLS Loader Backup</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>dlsloader-$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 				<string>sidestore-$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			</array>
 		</dict>
@@ -92,6 +94,8 @@
 	<array>
 		<string>sidestore-com.SideStore.SideStore</string>
 		<string>sidestore-com.SideStore.SideStore.Beta</string>
+		<string>dlsloader-com.dls.loader</string>
+		<string>sidestore-com.dls.loader</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
@@ -175,7 +179,7 @@
 		<string>_vnc._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Dls-loader can use local network access to discover Bonjour (mDNS) services on your network. This is not required for core functionality.</string>
+	<string>DLS Loader can use local network access to discover Bonjour (mDNS) services on your network. This is not required for core functionality.</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>RefreshAllIntent</string>
@@ -253,7 +257,7 @@
 	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UIStatusBarTintParameters</key>
 	<dict>

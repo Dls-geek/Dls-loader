@@ -395,7 +395,7 @@ extension MergePolicy{
                 }
                 catch
                 {
-                    let nsError = error.serialized(withFailure: NSLocalizedString("Dls-loader's database could not be saved.", comment: ""))
+                    let nsError = error.serialized(withFailure: NSLocalizedString("DLS Loader's database could not be saved.", comment: ""))
                     throw nsError
                 }
                 
